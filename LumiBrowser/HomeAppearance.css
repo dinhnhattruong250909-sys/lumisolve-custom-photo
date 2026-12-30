@@ -1,0 +1,67 @@
+.lumi-home {
+  --home-paper:#fcf3eb;
+  --home-ink:#50291b;
+  --home-muted:#795141;
+  --home-accent:#a84b12;
+  --home-surface:#fff5ec;
+  --home-edge:#fffaf4;
+  --home-reflection:#fffdf9d9;
+  --home-glass:linear-gradient(150deg,#fffcf9ab,#fff0e795 62%,#fff8efbb);
+  --home-tile:#f6ddc8;
+  --home-shadow:#9a4e2526;
+  --home-button:linear-gradient(152deg,#d77b2c,#ac501c);
+  --home-scene:
+    radial-gradient(100% 45% at 91% 91%,#fff4c2 0%,transparent 67%),
+    radial-gradient(ellipse 100% 38% at 80% 104%,#f6ae82 0%,transparent 82%),
+    radial-gradient(ellipse at 5% 0%,#f8ddcb 0%,transparent 56%);
+  --home-horizon:linear-gradient(180deg,#f2b590 0%,#f5d8cb 66%,#fcf1e8 100%);
+  --home-horizon-glow:#fff9d899;
+  color-scheme:light;
+}
+.lumi-home[data-lumi-appearance="dark"] {
+  --home-paper:#100c1c;
+  --home-ink:#f7f1ff;
+  --home-muted:#d7c4f1;
+  --home-accent:#caa4ff;
+  --home-surface:#241839;
+  --home-edge:#b48ddb80;
+  --home-reflection:#d9b7ff60;
+  --home-glass:linear-gradient(152deg,#41325292,#20192fa3 53%,#352747a8);
+  --home-tile:#382953;
+  --home-shadow:#08051598;
+  --home-button:linear-gradient(152deg,#934be5,#6426b2);
+  --home-scene:
+    radial-gradient(48% 30% at 53% 2%,#2b194b 0%,transparent 88%),
+    radial-gradient(63% 31% at 83% 86%,#4a3fcf 0%,transparent 68%),
+    radial-gradient(58% 32% at 48% 94%,#713db5 0%,transparent 77%);
+  --home-horizon:linear-gradient(180deg,#201439 0%,#120d21 52%,#100c1c 100%);
+  --home-horizon-glow:#9560ebda;
+  color-scheme:dark;
+}
+.lumi-home .home-page {
+  --paper:var(--home-paper);
+  --ink:var(--home-ink);
+  --muted:var(--home-muted);
+  --accent:var(--home-accent);
+  --surface:var(--home-surface);
+  --edge:var(--home-edge);
+  --reflection:var(--home-reflection);
+  --glass:var(--home-glass);
+  --tile:var(--home-tile);
+  --shade:var(--home-shadow);
+  isolation:isolate;
+  background:var(--home-scene),var(--paper);
+}
+.lumi-home .home-page::before {
+  position:fixed;
+  z-index:-1;
+  content:"";
+  inset:auto -22% -23vh -16%;
+  height:38vh;
+  border-radius:64% 42% 0 0;
+  transform:rotate(-11deg);
+  pointer-events:none;
+  background:var(--home-horizon);
+  box-shadow:0 -5px 30px var(--home-horizon-glow);
+}
+.lumi-home .home-page .primary {background:var(--home-button)}

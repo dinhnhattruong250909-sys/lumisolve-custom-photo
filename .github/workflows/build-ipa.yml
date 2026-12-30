@@ -1,0 +1,48 @@
+name: Build LumiSolve IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-15-intel
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & iOS SDK info
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-path
+
+      - name: Build LumiSolve-Browser.ipa via build-mac.sh
+        run: |
+          chmod +x LumiBrowser/build-mac.sh
+          ./LumiBrowser/build-mac.sh
+          ls -lh LumiBrowser/LumiSolve-Browser.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LumiSolve-Browser-ipa
+          path: LumiBrowser/LumiSolve-Browser.ipa
+          retention-days: 30
+
+      - name: Publish GitHub Release with IPA
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="ipa-latest"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" LumiBrowser/LumiSolve-Browser.ipa --clobber
+          else
+            gh release create "$TAG" LumiBrowser/LumiSolve-Browser.ipa \
+              --title "LumiSolve Browser — iOS IPA (Unsigned)" \
+              --notes "Bản dựng tự động file LumiSolve-Browser.ipa từ LumiSolve-custom-photo-source (v2.23, iOS 16.5+ arm64). Cài đặt qua TrollStore, Sideloadly, AltStore, SideStore hoặc ESign."
+          fi

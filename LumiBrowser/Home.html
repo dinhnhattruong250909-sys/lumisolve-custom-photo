@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi" class="lumi-home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="HomeAppearance.css">
+  <link rel="stylesheet" href="ScrambleHeadline.css">
+  <script defer src="DayNightToggle.js"></script>
+  <script defer src="ScrambleHeadline.js"></script>
+  <title>GOGÔLE</title>
+</head>
+<body class="home-page">
+  <main>
+    <header class="home-header">
+      <span class="wordmark"><img src="LumiIcon@2x.png" alt="">LumiSolve</span>
+      <div id="home-theme-switch"></div>
+    </header>
+    <h1 class="u245">GOGÔLE</h1>
+    <form id="navigate" class="glass">
+      <input id="address" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Địa chỉ trang web" placeholder="Nhập địa chỉ trang web" required>
+      <button id="go" class="primary" type="submit" aria-label="Đi đến địa chỉ đã nhập">Đi <span aria-hidden="true">→</span></button>
+    </form>
+    <p id="message" role="status"></p>
+    <a id="resume" class="glass shortcut resume" href="lumihome://resume" hidden>
+      <span class="tile" aria-hidden="true">↶</span>
+      <span class="shortcut-text"><strong>Quay lại tab đang mở</strong><span id="resume-title"></span></span>
+      <span class="chevron" aria-hidden="true">›</span>
+    </a>
+    <nav aria-label="Lối tắt" class="shortcuts">
+      <a class="glass shortcut" href="https://k12online.vn/">
+        <span class="tile" aria-hidden="true">K</span>
+        <strong>K12Online</strong><span class="chevron" aria-hidden="true">›</span>
+      </a>
+      <a class="history" id="visits" href="lumihome://history"><span aria-hidden="true">◷</span> Lịch sử duyệt web</a>
+    </nav>
+  </main>
+  <script>
+    const address=document.querySelector('#address');
+    const message=document.querySelector('#message');
+    address.addEventListener('input',()=>{message.textContent='';});
+    document.querySelector('form').addEventListener('submit',event=>{
+      event.preventDefault();
+      const text=address.value.trim();
+      try{
+        const url=new URL(text.includes('://')?text:'https://'+text);
+        if(!['https:','http:'].includes(url.protocol)||!url.hostname||url.username||url.password)throw Error();
+        location.assign(url.href);
+      }catch{message.textContent='Nhập một địa chỉ web hợp lệ.';}
+    });
+  </script>
+</body>
+</html>
