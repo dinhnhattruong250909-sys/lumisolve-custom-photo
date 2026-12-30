@@ -1,5 +1,6 @@
 #import <UIKit/UIKit.h>
 #import <WebKit/WebKit.h>
+#import "Bridge.h"
 #import "TabOverview.h"
 #import "GlassDock.h"
 #import "VisitHistory.h"
