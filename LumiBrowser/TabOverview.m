@@ -18,7 +18,9 @@
     [super viewDidLoad];self.title=@"Các tab";self.collectionView.backgroundColor=UIColor.systemGroupedBackgroundColor;
     [self.collectionView registerClass:UICollectionViewCell.class forCellWithReuseIdentifier:@"tab"];
     UIBarButtonItemStyle style=UIBarButtonItemStyleDone;
+#if defined(__IPHONE_26_0) && __IPHONE_OS_VERSION_MAX_ALLOWED >= __IPHONE_26_0
     if(@available(iOS 26.0,*))style=UIBarButtonItemStyleProminent;
+#endif
     UIBarButtonItem *add=[[UIBarButtonItem alloc] initWithTitle:@"＋ Tab mới" style:style target:self action:@selector(addTab)];
     add.accessibilityLabel=@"Mở tab mới";
     UIBarButtonItem *space=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:NULL];

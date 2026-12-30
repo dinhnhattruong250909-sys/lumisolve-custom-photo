@@ -53,6 +53,7 @@
 - (void)updateMaterial {
     BOOL solid=UIAccessibilityIsReduceTransparencyEnabled();
     BOOL native=NO;
+#if defined(__IPHONE_26_0) && __IPHONE_OS_VERSION_MAX_ALLOWED >= __IPHONE_26_0
     if (@available(iOS 26.0,*)) {
         if(!solid){
             UIGlassEffect *glass=[UIGlassEffect effectWithStyle:UIGlassEffectStyleRegular];
@@ -67,6 +68,7 @@
             native=YES;
         }
     }
+#endif
     if(!native){
         _bar.effect=solid?nil:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemMaterial];
         _lens.effect=solid?nil:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemUltraThinMaterial];
